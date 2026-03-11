@@ -1,0 +1,45 @@
+# 1. 打开本地代理的总开关，并显式指定局域网内其他设备要请求的真实网关 IP
+# local_backend:
+#   url: http://192.168.10.98:8081/api/v1
+#   allowed_hosts: ['192.168.10.98']    # 你的局域网 IP
+
+# # 2. 占位用 Backend
+# backend:
+#   name: git-gateway
+#   branch: master
+
+backend:
+  name: proxy
+  proxy_url: http://localhost:8081/api/v1
+  branch: master
+
+# 3. 指定写进去的图片存到哪里
+media_folder: "static/img"
+public_folder: "/img"
+
+# 4. 指定文章写到哪里（业务映射区）
+# 【顶级架构修正】：抛弃复杂的 nested，改为向非技术人员提供清晰的“模块化”映射
+collections:
+  - name: "tutorial-basics"
+    label: "基础教程"          # 左侧栏直接显示这个极其清晰的名字
+    folder: "docs/tutorial-basics" # 精准瞄准这个二级目录
+    create: true
+    extension: "md"
+    slug: "{{slug}}"
+    summary: '{{title}} (文件: {{slug}}.md)' # 这里用 slug 取代 path，绝不出错
+    fields:
+        - { label: "文档标题(内部)", name: "title", widget: "string", required: false }
+        - { label: "侧边栏排序", name: "sidebar_position", widget: "number", required: false }
+        - { label: "正文撰写", name: "body", widget: "markdown" }
+
+  - name: "tutorial-extras"
+    label: "进阶教程"
+    folder: "docs/tutorial-extras" # 另外一个模块目录
+    create: true
+    extension: "md"
+    slug: "{{slug}}"
+    summary: '{{title}} (文件: {{slug}}.md)'
+    fields:
+        - { label: "文档标题(内部)", name: "title", widget: "string", required: false }
+        - { label: "侧边栏排序", name: "sidebar_position", widget: "number", required: false }
+        - { label: "正文撰写", name: "body", widget: "markdown" }

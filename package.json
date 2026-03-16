@@ -5,6 +5,8 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start --host 0.0.0.0",
+    "start:cms": "decap-server",
+    "dev": "concurrently -k -n \"DOCS,CMS\" -c \"blue,magenta\" \"npm run start\" \"npm run start:cms\"",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
@@ -27,6 +29,8 @@
     "@docusaurus/module-type-aliases": "3.9.2",
     "@docusaurus/tsconfig": "3.9.2",
     "@docusaurus/types": "3.9.2",
+    "concurrently": "^9.2.1",
+    "decap-server": "^3.5.2",
     "typescript": "~5.6.2"
   },
   "browserslist": {
